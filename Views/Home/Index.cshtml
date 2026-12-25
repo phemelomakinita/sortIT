@@ -1,8 +1,39 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model sortIT.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+    <h1>Dashboard</h1>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h3>Total Notes</h3>
+            <p>@Model.TotalNotes</p>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Total Tasks</h3>
+            <p>@Model.TotalTasks</p>
+        </div>
+    </div>
+
+    <h2 class="mt-4">Recent Notes</h2>
+
+    @if (!Model.RecentNotes.Any())
+    {
+        <p>No notes yet.</p>
+    }
+    else
+    {
+        @foreach (var note in Model.RecentNotes)
+        {
+            <div class="border rounded p-3 mb-3">
+                <h4>@note.NoteTitle</h4>
+                <p>@note.OriginalContent</p>
+                <small>@note.CreatedAt.ToString("dd MMM yyyy")</small>
+            </div>
+        }
+    }
 </div>

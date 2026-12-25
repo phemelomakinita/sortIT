@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using sortIT.Data;
+using sortIT.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<INoteService, NoteService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(

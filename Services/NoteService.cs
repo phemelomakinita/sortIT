@@ -1,0 +1,24 @@
+﻿using Microsoft.EntityFrameworkCore;
+using sortIT.Data;
+using sortIT.Models;
+
+namespace sortIT.Services
+{
+    public class NoteService : INoteService
+    {
+        private readonly ApplicationDbContext _context;
+
+        public NoteService(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<Note>> GetAllNotesAsync()
+        {
+            return await _context.Notes
+                .AsNoTracking()
+                .OrderByDescending(n => n.CreatedAt)
+                .ToListAsync();
+        }
+    }
+}
