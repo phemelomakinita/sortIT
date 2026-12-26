@@ -36,9 +36,19 @@
         @foreach (var note in Model.RecentNotes)
         {
             <div class="border rounded p-3 mb-3">
-                <h4>@note.NoteTitle</h4>
+                <h4>
+                    <a asp-action="Details"
+                       asp-route-id="@note.NoteID"
+                       class="text-decoration-none">
+                        @note.NoteTitle
+                    </a>
+                </h4>
+
                 <p>@note.OriginalContent</p>
-                <small>@note.CreatedAt.ToString("dd MMM yyyy")</small>
+
+                <small class="text-muted">
+                    @note.CreatedAt.ToString("dd MMM yyyy")
+                </small>
             </div>
         }
     }

@@ -1,0 +1,40 @@
+﻿@model sortIT.Models.Note
+
+@{
+    ViewData["Title"] = Model.NoteTitle;
+}
+
+<div class="container mt-4">
+    <h1>@Model.NoteTitle</h1>
+
+    <p class="text-muted">
+        Created: @Model.CreatedAt.ToString("dd MMM yyyy")
+    </p>
+
+    <hr />
+
+    <h4>Original Note</h4>
+
+    <p style="white-space: pre-wrap;">@Model.OriginalContent</p>
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.NoteID"
+       class="btn btn-primary mt-3">
+        Edit Note
+    </a>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.NoteID"
+          method="post"
+          class="d-inline"
+          onsubmit="return confirm('Are you sure you want to delete this note?');">
+
+        <button type="submit" class="btn btn-danger mt-3">
+            Delete Note
+        </button>
+    </form>
+</div>

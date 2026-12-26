@@ -9,20 +9,24 @@ namespace sortIT.Controllers;
 public class HomeController : Controller
 {
     private readonly INoteService _noteService;
+    private readonly ITaskService _taskService;
 
-    public HomeController(INoteService noteService)
+    public HomeController(INoteService noteService, ITaskService taskService)
     {
         _noteService = noteService;
+        _taskService = taskService;
     }
 
     public async Task<IActionResult> Index()
     {
         var notes = await _noteService.GetAllNotesAsync();
 
+        var totalTasks = await _taskService.GetTotalTaskCountAsync();
+
         var viewModel = new DashboardViewModel
         {
             TotalNotes = notes.Count,
-            TotalTasks = 0,
+            TotalTasks = totalTasks,
             RecentNotes = notes.Take(5).ToList()
         };
 
@@ -58,6 +62,77 @@ public class HomeController : Controller
         };
 
         await _noteService.CreateNoteAsync(note);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Details(int id)
+    {
+        var note = await _noteService.GetNoteByIdAsync(id);
+
+        if (note == null)
+        {
+            return NotFound();
+        }
+
+        return View(note);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var note = await _noteService.GetNoteByIdAsync(id);
+
+        if (note == null)
+        {
+            return NotFound();
+        }
+
+        var viewModel = new EditNoteViewModel
+        {
+            NoteID = note.NoteID,
+            NoteTitle = note.NoteTitle,
+            OriginalContent = note.OriginalContent
+        };
+
+        return View(viewModel);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(EditNoteViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var note = await _noteService.GetNoteByIdAsync(model.NoteID);
+
+        if (note == null)
+        {
+            return NotFound();
+        }
+
+        note.NoteTitle = model.NoteTitle;
+        note.OriginalContent = model.OriginalContent;
+
+        await _noteService.UpdateNoteAsync(note);
+
+        return RedirectToAction(nameof(Details), new { id = note.NoteID });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _noteService.DeleteNoteAsync(id);
+
+        if (!deleted)
+        {
+            return NotFound();
+        }
 
         return RedirectToAction(nameof(Index));
     }

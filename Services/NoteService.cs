@@ -27,5 +27,35 @@ namespace sortIT.Services
 
             await _context.SaveChangesAsync();
         }
+
+        public async Task<Note?> GetNoteByIdAsync(int id)
+        {
+            return await _context.Notes
+                .AsNoTracking()
+                .FirstOrDefaultAsync(n => n.NoteID == id);
+        }
+
+        public async Task UpdateNoteAsync(Note note)
+        {
+            _context.Notes.Update(note);
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> DeleteNoteAsync(int id)
+        {
+            var note = await _context.Notes.FindAsync(id);
+
+            if (note == null)
+            {
+                return false;
+            }
+
+            _context.Notes.Remove(note);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
