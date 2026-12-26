@@ -50,6 +50,17 @@ namespace sortIT.Data
             modelBuilder.Entity<TaskItem>()
                 .Property(t => t.Status)
                 .HasConversion<string>();
+
+            // Seed a user for the prototype
+            modelBuilder.Entity<User>().HasData(
+                new User
+                {
+                    UserID = 1,
+                    Name = "Phemelo Makinita",
+                    Email = "demo@sortit.local",
+                    CreatedAt = new DateTime(2026, 12, 25, 0, 0, 0, DateTimeKind.Utc)
+                }
+            );
         }
     }
 }

@@ -20,5 +20,12 @@ namespace sortIT.Services
                 .OrderByDescending(n => n.CreatedAt)
                 .ToListAsync();
         }
+
+        public async Task CreateNoteAsync(Note note)
+        {
+            await _context.Notes.AddAsync(note);
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

@@ -34,6 +34,34 @@ public class HomeController : Controller
         return View();
     }
 
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(CreateNoteViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var note = new Note
+        {
+            UserID = 1,
+            NoteTitle = model.NoteTitle,
+            OriginalContent = model.OriginalContent,
+            InputType = "Text"
+        };
+
+        await _noteService.CreateNoteAsync(note);
+
+        return RedirectToAction(nameof(Index));
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

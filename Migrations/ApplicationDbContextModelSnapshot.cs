@@ -150,6 +150,15 @@ namespace sortIT.Migrations
                     b.HasKey("UserID");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            UserID = 1,
+                            CreatedAt = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "demo@sortit.local",
+                            Name = "Phemelo Makinita"
+                        });
                 });
 
             modelBuilder.Entity("sortIT.Models.Note", b =>
