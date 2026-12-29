@@ -1,17 +1,18 @@
 using Microsoft.EntityFrameworkCore;
 using sortIT.Data;
 using sortIT.Services;
+using sortIT.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.Configure<GroqOptions>(builder.Configuration.GetSection("Groq"));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddScoped<ITaskService, TaskService>();
+builder.Services.AddScoped<IAIProcessingService, GroqProcessingService>(); 
 
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<ApplicationDbContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 

@@ -10,11 +10,16 @@ public class HomeController : Controller
 {
     private readonly INoteService _noteService;
     private readonly ITaskService _taskService;
+    private readonly IAIProcessingService _aiProcessingService;
 
-    public HomeController(INoteService noteService, ITaskService taskService)
+    public HomeController(
+    INoteService noteService,
+    ITaskService taskService,
+    IAIProcessingService aiProcessingService)
     {
         _noteService = noteService;
         _taskService = taskService;
+        _aiProcessingService = aiProcessingService;
     }
 
     public async Task<IActionResult> Index()
@@ -135,6 +140,16 @@ public class HomeController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> TestAI()
+    {
+        var result = await _aiProcessingService.ProcessNoteAsync(
+            "Team meeting: Sarah must finish the report by Friday. " +
+            "John will update the website.");
+
+        return Json(result);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
