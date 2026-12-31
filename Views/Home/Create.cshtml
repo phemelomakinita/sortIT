@@ -8,6 +8,8 @@
     <h1>Create a Note</h1>
 
     <form asp-action="Create" method="post">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <input type="hidden" name="InputType" id="inputType" value="Text" />
 
         <div class="mb-3">
             <label asp-for="NoteTitle" class="form-label"></label>
@@ -21,6 +23,12 @@
             <span asp-validation-for="OriginalContent" class="text-danger"></span>
         </div>
 
+        <button type="button" id="voiceButton" class="btn btn-outline-primary">
+            <i class="bi bi-mic"></i> Record Voice
+        </button>
+
+        <span id="voiceStatus" class="ms-2 text-muted"></span>
+
         <button type="submit" class="btn btn-primary">Save Note</button>
 
         <a asp-action="Index" class="btn btn-secondary">Cancel</a>
@@ -30,4 +38,64 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const voiceButton = document.getElementById("voiceButton");
+        const voiceStatus = document.getElementById("voiceStatus");
+        const noteContent = document.getElementById("OriginalContent");
+        const inputType = document.getElementById("inputType");
+
+        const SpeechRecognition =
+            window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+            voiceButton.disabled = true;
+            voiceStatus.textContent =
+                "Voice input is not supported by this browser.";
+        } else {
+            const recognition = new SpeechRecognition();
+
+            recognition.lang = "en-ZA";
+            recognition.continuous = true;
+            recognition.interimResults = false;
+
+            let isRecording = false;
+
+            voiceButton.addEventListener("click", () => {
+                if (isRecording) {
+                    recognition.stop();
+                } else {
+                    recognition.start();
+                }
+            });
+
+            recognition.onstart = () => {
+                isRecording = true;
+                voiceButton.textContent = "Stop Recording";
+                voiceStatus.textContent = "Listening...";
+                inputType.value = "Voice";
+            };
+
+            recognition.onresult = (event) => {
+                let transcript = "";
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript + " ";
+                }
+
+                noteContent.value += transcript;
+            };
+
+            recognition.onerror = (event) => {
+                voiceStatus.textContent = "Voice input error: " + event.error;
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                voiceButton.textContent = "Record Voice";
+                voiceStatus.textContent = "Recording stopped.";
+            };
+
+        }
+    </script>
 }

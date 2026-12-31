@@ -10,7 +10,11 @@ builder.Services.Configure<GroqOptions>(builder.Configuration.GetSection("Groq")
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddScoped<ITaskService, TaskService>();
-builder.Services.AddScoped<IAIProcessingService, GroqProcessingService>(); 
+builder.Services.AddScoped<IAIProcessingService, GroqProcessingService>();
+builder.Services.AddScoped<ISummaryService, SummaryService>();
+builder.Services.AddScoped<INoteProcessingService, NoteProcessingService>();
+builder.Services.AddScoped<IDueDateParser, DueDateParser>();
+
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

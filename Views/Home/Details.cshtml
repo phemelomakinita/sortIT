@@ -14,8 +14,73 @@
     <hr />
 
     <h4>Original Note</h4>
-
     <p style="white-space: pre-wrap;">@Model.OriginalContent</p>
+
+    <hr />
+
+    <h4>AI-Generated Summary</h4>
+
+    @if (Model.Summary != null)
+    {
+        <p style="white-space: pre-wrap;">@Model.Summary.SummaryContent</p>
+    }
+    else
+    {
+        <p class="text-muted">No summary available.</p>
+    }
+
+    <hr />
+
+    <h4>Extracted Tasks</h4>
+
+    @if (Model.Tasks.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Assigned To</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model.Tasks)
+                    {
+                        <tr>
+                            <td>@task.TaskDescription</td>
+                            <td>@(task.AssignedTo ?? "Unassigned")</td>
+                            <td>
+                                @(task.DueDate?.ToString("dd MMM yyyy") ?? "No due date")
+                            </td>
+                            <td>@task.Priority</td>
+                            <td>
+                                <form asp-action="ToggleTask" method="post">
+                                    <input type="hidden" name="taskId" value="@task.TaskID" />
+                                    <input type="hidden" name="noteId" value="@Model.NoteID" />
+
+                                    <button type="submit"
+                                            class="btn btn-sm @(task.Status == sortIT.Models.TaskStatus.Completed ? "btn-outline-secondary" : "btn-success")">
+                                        @(task.Status == sortIT.Models.TaskStatus.Completed ? "Mark Pending" : "Mark Complete")
+                                    </button>
+
+                                    <span class="ms-2">@task.Status</span>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">No tasks extracted from this note.</p>
+    }
+
+    <hr />
 
     <a asp-action="Edit"
        asp-route-id="@Model.NoteID"

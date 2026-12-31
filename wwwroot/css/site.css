@@ -1,31 +1,107 @@
+
+:root {
+    --sortit-green: #26734d;
+    --sortit-green-dark: #1d593b;
+    --sortit-green-light: #eaf3ed;
+    --sortit-text: #26332c;
+    --sortit-muted: #6b776f;
+}
+
+/* General layout */
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: #fafcfb;
+    color: var(--sortit-text);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Links */
+a {
+    color: var(--sortit-green);
+    text-decoration: none;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    a:hover {
+        color: var(--sortit-green-dark);
+    }
+
+/* Brand */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--sortit-green);
+    border-color: var(--sortit-green);
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--sortit-green-dark);
+        border-color: var(--sortit-green-dark);
+    }
+
+.btn-success {
+    background-color: var(--sortit-green);
+    border-color: var(--sortit-green);
+}
+
+    .btn-success:hover {
+        background-color: var(--sortit-green-dark);
+        border-color: var(--sortit-green-dark);
+    }
+
+.btn-outline-primary {
+    color: var(--sortit-green);
+    border-color: var(--sortit-green);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--sortit-green);
+        border-color: var(--sortit-green);
+        color: white;
+    }
+
+/* Form controls */
+.form-control:focus,
+.form-check-input:focus {
+    border-color: var(--sortit-green);
+    box-shadow: 0 0 0 0.2rem rgba(38, 115, 77, 0.15);
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus {
+    box-shadow: 0 0 0 0.15rem white, 0 0 0 0.25rem rgba(38, 115, 77, 0.35);
+}
+
+/* Cards */
+.card {
+    border: 1px solid #e5ebe7;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(30, 60, 40, 0.04);
+}
+
+/* Footer */
+footer {
+    color: var(--sortit-muted);
+    font-size: 0.875rem;
+}
+
+/* Validation */
+.text-danger {
+    color: #c0392b !important;
 }

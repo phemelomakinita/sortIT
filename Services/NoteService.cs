@@ -32,6 +32,8 @@ namespace sortIT.Services
         {
             return await _context.Notes
                 .AsNoTracking()
+                .Include(n => n.Summary)
+                .Include(n => n.Tasks)
                 .FirstOrDefaultAsync(n => n.NoteID == id);
         }
 

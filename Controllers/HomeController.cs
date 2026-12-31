@@ -10,16 +10,16 @@ public class HomeController : Controller
 {
     private readonly INoteService _noteService;
     private readonly ITaskService _taskService;
-    private readonly IAIProcessingService _aiProcessingService;
+    private readonly INoteProcessingService _noteProcessingService;
 
     public HomeController(
     INoteService noteService,
     ITaskService taskService,
-    IAIProcessingService aiProcessingService)
+    INoteProcessingService noteProcessingService)
     {
         _noteService = noteService;
         _taskService = taskService;
-        _aiProcessingService = aiProcessingService;
+        _noteProcessingService = noteProcessingService;
     }
 
     public async Task<IActionResult> Index()
@@ -63,10 +63,12 @@ public class HomeController : Controller
             UserID = 1,
             NoteTitle = model.NoteTitle,
             OriginalContent = model.OriginalContent,
-            InputType = "Text"
+            InputType = model.InputType == "Voice" ? "Voice" : "Text"
         };
 
         await _noteService.CreateNoteAsync(note);
+
+        await _noteProcessingService.ProcessNoteAsync(note);
 
         return RedirectToAction(nameof(Index));
     }
@@ -82,6 +84,20 @@ public class HomeController : Controller
         }
 
         return View(note);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleTask(int taskId, int noteId)
+    {
+        var updated = await _taskService.ToggleTaskStatusAsync(taskId);
+
+        if (!updated)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Details), new { id = noteId });
     }
 
     [HttpGet]
@@ -140,16 +156,6 @@ public class HomeController : Controller
         }
 
         return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> TestAI()
-    {
-        var result = await _aiProcessingService.ProcessNoteAsync(
-            "Team meeting: Sarah must finish the report by Friday. " +
-            "John will update the website.");
-
-        return Json(result);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

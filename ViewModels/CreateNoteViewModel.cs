@@ -10,5 +10,7 @@ namespace sortIT.ViewModels
 
         [Required(ErrorMessage = "Please enter your note content.")]
         public string OriginalContent { get; set; } = string.Empty;
+
+        public string InputType { get; set; } = "Text";
     }
 }
